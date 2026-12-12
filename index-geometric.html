@@ -734,15 +734,8 @@
                         clearInterval(timer);
                     }
                     
-                    if (target === 1995) {
-                        number.textContent = Math.floor(current);
-                    } else if (target === 60) {
-                        number.textContent = Math.floor(current) + '+';
-                    } else if (target === 1000) {
-                        number.textContent = Math.floor(current) + '+';
-                    } else {
-                        number.textContent = Math.floor(current);
-                    }
+                    const suffix = (target === 60 || target === 1000) ? '+' : '';
+                    number.textContent = Math.floor(current) + suffix;
                 }, 20);
             });
         }
